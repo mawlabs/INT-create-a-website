@@ -8,6 +8,90 @@ and this log in step.
 The previous project's log (the quote-first lander, 7–17 Sept 2026) is in git history at commit `3dcc7f6`, in
 `docs/DECISIONS.md`.
 
+## 2026-12-09 — finding the first customers, a launch price, and referrals
+
+Angelique decided (recorded 10 Dec 2026):
+
+- **No single trade.** The offer is marketed to every industry.
+- **A launch ad test:** $500 in total, in Canada and the USA, in English and French, running until the budget is spent.
+  Angelique runs this plan herself, alongside the build.
+- **25% off for the first 20 customers:** $1,372.50 before tax in place of $1,830. The three test customers are among
+  the 20.
+- **Referrals, built in phase 3** with orders and the admin panel. Referrers earn 20% of the sale price, stacking with
+  the launch discount, owed once the referred customer's site is delivered and paid in full. Anyone can register
+  through a public sign-up form and must verify their email; a code works only after verification. Each referrer gets
+  a code and a link, and the code is saved on the order when a customer arrives through the link. Referrers sign in by
+  email link, with no password, and see only their own referrals and what they are owed, enforced by row-level
+  security. Customers still get no accounts or logins. The admin panel gets a referrals view (who referred which order,
+  the amount owed, mark as paid); the money is sent by hand until online payment exists (phase 7). The privacy page and
+  consent text also cover referrer sign-ups.
+- **One data file.** The discount rate, the number of discounted orders and the referral rate live in `offer.ts` with
+  the price.
+
+### What changed in the brief
+
+- **§0:** the launch price and referrals in "What this is"; "not a customer account system" now says that customers
+  never sign in to createawebsite.ca, and only the team and referrers do.
+- **§2:** a launch price row and a referrals row in the offer table; the deposit row gives $686.25 at the launch price;
+  the balance row says the team marks it received; `offer.ts` holds the three new numbers; the MVP list gains the launch
+  price and referrals; payouts by hand until phase 7; "no customer accounts" notes that referrers sign in.
+- **§3:** decision 4 names the launch price; decision 9 adds the referral terms to the launch blockers; new items I
+  (finding the first customers), J (launch price) and K (referrals); items C, F and G cover referrer sign-in,
+  verification and retention. Item A is closed: `main` is the default branch (checked 10 Dec 2026).
+- **§6:** the referral code kept with the intake answers; the summary shows the launch price; a step 8 for delivery
+  and the balance; a new `paid_in_full` state; edge cases for the last launch place and for invalid codes.
+- **§7:** `referrers` and `referrals` tables, the referrer policies, the price and code fixed on the order;
+  `submit-order` applies the launch price and keeps verified codes; new `referrer-signup` and `referrals` functions;
+  `admin-order-action` marks the balance received and referrals paid.
+- **§9** is now "Admin panel and referrals": §9.1 is the admin panel, which gains the balance-received action and the
+  referrals view; §9.2 is new and specifies referrals.
+- **§11:** a referrer rule; the privacy rule covers referrer sign-ups; `offer.ts` holds the discount and referral
+  rates; "do not build customer accounts" notes that a referrer's sign-in is not one; phase 3's review covers referrer
+  access.
+- **§12:** the launch price on the home page, a link to the referrer sign-up, ad tags only after consent.
+- **§13:** referrals join the modules; phase 3 is "Orders, admin panel and referrals", with its scope, checks and a
+  `TODO(angelique)` on its target; phases 5 and 6 name the launch price; "Finding the first customers" replaces the
+  "Outside the build" note.
+- **§14:** the item A row is gone; new rows and additions for phases 3, 4 and 5.
+- **§15:** checks for the launch price and referrals; "nobody outside the allowlist" now names signed-in referrers.
+
+### Choices the brief made as a result
+
+- **A `paid_in_full` order state after `delivered`**, set when the team marks the balance received. A referral is owed
+  only once the site is delivered and paid in full, and until now nothing recorded the balance.
+- **A separate `referrals` table** holding only what a referrer may see. Row-level security works on rows, not columns,
+  so a referrer policy on `orders` would expose the customer's name and email. Referrers get no policy on orders,
+  content, files or events.
+- **The referrer page reads through a `referrals` function that queries as the signed-in referrer**, so row-level
+  security, not the function's code, limits the result, and the browser still reaches Supabase only through edge
+  functions (§4).
+- **Being signed in proves nothing.** Anyone can create a referrer account, so admin policies check the allowlist,
+  never just a session.
+- **The code is issued when the email is verified**, so no unverified code exists to be used.
+- **The referral code is kept in `sessionStorage`** with the intake answers. It survives a reload but not a new visit,
+  sets no cookie and needs no consent. The latest referrer link followed counts. The MVP has no field for typing a code.
+- **Referrers never see a customer's name, business or contact details**, only each referral's date, stage and amount.
+  Sharing a customer's details with a third party would need its own consent under Law 25.
+- **No bank details on the site.** The team arranges payment with each referrer directly.
+- **The price, discount and referral code are fixed on the order when it is submitted**, so a later change to
+  `offer.ts` changes no existing order.
+- **The launch price counts orders**, since `offer.ts` holds the number of discounted orders. Proposed: an order takes
+  a place when it is submitted and gives it back if it is cancelled. `submit-order` decides whether a place remains; if
+  the last one goes while a customer is on the summary, they see the full price and confirm again. Phase 3 decides how
+  the site stops showing the launch price once the places are taken.
+- **The deposit at the launch price** is $686.25, 50% of $1,372.50 (the 50% is still proposed).
+
+### New `TODO(angelique)`
+
+- Whether phase 3 keeps its 15 Jan 2027 target now that referrals are in it (§13). Blocks phase 3.
+- How the referral's 20% is counted: the brief reads it as 20% of the price before tax, after the launch discount
+  ($274.50 at the launch price, $366 at full price), add-ons left out; and proposes that a referrer earns nothing on
+  their own order (same email as the customer) (§9.2). Blocks phase 3.
+- The referral terms shown at sign-up, and privacy and consent wording that covers referrer sign-ups (§9.2, §11).
+  Blocks phase 5.
+
+Also open, without a marker: item F (retention) now includes how long referrer records are kept. Blocks phase 3.
+
 ## 2026-11-24 (night) — a design round before the kit
 
 Angelique agreed to settle the design before building the kit. Phase 1a runs in a design tool outside the repo: Claude
