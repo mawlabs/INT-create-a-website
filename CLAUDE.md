@@ -17,7 +17,7 @@ nothing else.
 
 - `packages/site-kit/` — the customer-site section kit behind the preview: sections and variants, field schemas, style
   presets, colour palettes, page recipes and generic placeholder copy. Its own tokens, never the MAW brand.
-- `packages/site-kit/elementor/` (from phase 1b) — the Elementor twin of every variant, preset and palette. A variant is
+- `packages/site-kit/elementor/` (from phase 2b) — the Elementor twin of every variant, preset and palette. A variant is
   not offered in the preview until its twin matches it.
 - `sites/createawebsite-ca/` — the public site, the intake and preview, the customer's order page, the admin panel,
   and the referrer sign-up and referrer pages. `src/data/offer.ts` holds every price and term, including the launch
@@ -25,7 +25,7 @@ nothing else.
 - `supabase/` — migrations and edge functions for orders, referrals, content, AI drafting, handoff and admin actions.
 - `docs/` — the brief, `DECISIONS.md`, `screens/`.
 
-Commands arrive with phase 1 and are listed here when they exist.
+Commands arrive with phase 2 and are listed here when they exist.
 
 ## Non-negotiables
 
@@ -42,7 +42,7 @@ Commands arrive with phase 1 and are listed here when they exist.
    prices, testimonials, example sites, timelines, promises or legal text — leave `TODO(angelique): …` and list it in
    `docs/DECISIONS.md`. AI-drafted customer copy never invents facts either (brief §8).
 5. **Secrets.** Only `PUBLIC_*` identifiers in `.env`. Supabase service-role, Claude API, email, ClickUp, SiteGround
-   SSH, the staging WordPress application password and (from phase 7) Stripe keys live only in Supabase function secrets or GitHub Actions secrets — never in git,
+   SSH, the staging WordPress application password and (from phase 8) Stripe keys live only in Supabase function secrets or GitHub Actions secrets — never in git,
    browser code or logs.
 6. **Data.** Row-level security on every Supabase table; the browser never reads a table directly. Customer files stay
    in a private bucket. The order link token is stored only as a hash. Customers never sign in to createawebsite.ca.

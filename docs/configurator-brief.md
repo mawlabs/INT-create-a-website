@@ -12,7 +12,7 @@ After the deposit is paid they give us their content, uploaded or drafted with A
 the site in WordPress with Elementor from a brief and delivers it in 10 business days. The customer can then edit their
 own site. Any legal business, anywhere, can order one. It runs under the Monkeys at Work business. The first 20 orders
 get 25% off, and anyone can sign up as a referrer and earn 20% of each sale they bring in (§2, §9.2). MVP launch
-target: the week of 8 February 2027.
+target: the week of 15 February 2027.
 
 **What it is not.** Not an online site builder: nobody builds their site on createawebsite.ca; they edit it in
 WordPress after delivery. Not a template gallery. Not a customer account system: customers never sign in to
@@ -44,7 +44,7 @@ No code. These rules and findings do:
 - **Weight and accessibility.** Lighthouse mobile ≥ 95 in all four categories on public pages, no framework runtime in
   the browser, WCAG 2.1 AA, and zero third-party requests before analytics consent (Quebec Law 25).
 - **createawebsite.ca's own brand** is the Monkeys at Work "Menu du jour" sub-brand. Restore its assets from commit
-  `3dcc7f6` in phase 1 rather than recreating them: `packages/lander-kit/styles/tokens.css`,
+  `3dcc7f6` in phase 2 rather than recreating them: `packages/lander-kit/styles/tokens.css`,
   `packages/lander-kit/fonts/` (Satoshi Black and Bold, IBM Plex Sans and Mono, subset woff2) and
   `packages/lander-kit/assets/` (the MAW wordmark and icon). Customer previews never use this brand (§5).
 - **SiteGround** serves the static site. It terminates TLS in front of Apache, so an HTTPS redirect in `.htaccess` must
@@ -63,7 +63,7 @@ retypes it.
 | Term | Value | Status |
 |---|---|---|
 | Price | $1,830 CAD, before tax | Confirmed |
-| Launch price | 25% off for the first 20 orders: $1,372.50 before tax in place of $1,830. The three test customers (phase 6) are among the 20. How an order takes one of the places: item J. | Confirmed |
+| Launch price | 25% off for the first 20 orders: $1,372.50 before tax in place of $1,830. The three test customers (phase 7) are among the 20. How an order takes one of the places: item J. | Confirmed |
 | Tax | Charged according to the purchaser's location, under Monkeys at Work's registration numbers. Prices are shown before tax. | Confirmed |
 | Licences | The first year of Elementor Pro, and of WPML for sites with the second-language add-on, included in the price. Who pays for renewals after that: `TODO(angelique)`. | Under consideration |
 | Deposit | 50% of the order's price, invoiced after "Build this": $915 before tax, or $686.25 at the launch price | Proposed |
@@ -71,7 +71,7 @@ retypes it.
 | Revisions | One round | Proposed |
 | Delivery | 10 business days from the day content is complete | From the plan |
 | Balance | Invoiced at delivery; the team marks it received in the admin panel | Proposed |
-| Referrals | A referrer earns 20% of the sale price, on top of the launch discount, once the referred customer's site is delivered and paid in full. Sent by hand until online payment exists (phase 7). Details in §9.2. | Confirmed |
+| Referrals | A referrer earns 20% of the sale price, on top of the launch discount, once the referred customer's site is delivered and paid in full. Sent by hand until online payment exists (phase 8). Details in §9.2. | Confirmed |
 | Disclosure | The site says plainly that it is template-based, and that this is why it costs what it does | From the plan |
 
 **In the MVP**
@@ -88,7 +88,7 @@ retypes it.
   an emailed sign-in link, and a referrals view in the admin panel (§9.2)
 - Finished example sites shown publicly; the full kit stays unbrowsable
 
-**After the MVP:** online deposit payment through Stripe Checkout, as the last phase (§13, phase 7). Until online
+**After the MVP:** online deposit payment through Stripe Checkout, as the last phase (§13, phase 8). Until online
 payment exists, referral payouts are sent by hand.
 
 **Not planned**
@@ -105,31 +105,31 @@ payment exists, referral payouts are sent by hand.
 
 | # | Decision | Answer or proposal | Status | Blocks |
 |---|---|---|---|---|
-| 1 | Who can order | Any business, anywhere, as long as it is legal. One generic kit; its placeholder copy reads for any business and takes the customer's business name and type. Before invoicing the deposit, the team checks each order and cancels any it will not build. What counts as illegal (proposed: in Canada or where the customer operates) goes in the terms of sale, `TODO(angelique)`. | Confirmed | Phase 1 |
-| 2 | What the customer's finished site is built on | WordPress with Elementor, so customers can edit their own site. This means two matching libraries: the HTML kit that drives the preview, and an Elementor template for every section variant, with presets as Elementor global fonts and palettes as Elementor global colours (§5, phase 1b). Proposed: Elementor Pro on the Hello Elementor theme, hosted by Monkeys at Work. Under consideration: the first year of Elementor Pro included (§2). Which licence, and who owns it after handover, `TODO(angelique)`. | Confirmed (Elementor); hosting proposed | Phase 1b |
-| 3 | The old quote-first home page | Settled by the fresh start: there is no old page. A customer who needs something outside the kit is linked to the Monkeys at Work quote chat on monkeysat.work. | Proposed | Phase 5 |
-| 4 | Price, page limit, revisions, deposit, refund terms | Price $1,830 confirmed, with 25% off for the first 20 orders (item J). The rest as in §2; refund terms `TODO(angelique)`. | Partly confirmed | Phase 3 |
-| 5 | Is the customer's site bilingual at this price? | One language included; the second is a paid add-on that includes a paid multilingual plugin (proposed: WPML, which works with Elementor; its first year included, under consideration). Add-on price `TODO(angelique)`. The intake asks for the site language; the MVP offers English and French, and other languages are `TODO(angelique)`. | Confirmed | Phase 1 |
-| 6 | Monthly hosting and care plan | Offered from launch: hosting, WordPress, Elementor and plugin updates, backups and security. Customers edit their own content, so the plan is not where edits go. Price and whether it is required `TODO(angelique)`. | Proposed | Phase 3 |
-| 7 | Stripe account | Needed for phase 7 only, after the MVP | Not blocking | Phase 7 |
+| 1 | Who can order | Any business, anywhere, as long as it is legal. One generic kit; its placeholder copy reads for any business and takes the customer's business name and type. Before invoicing the deposit, the team checks each order and cancels any it will not build. What counts as illegal (proposed: in Canada or where the customer operates) goes in the terms of sale, `TODO(angelique)`. | Confirmed | Phase 2 |
+| 2 | What the customer's finished site is built on | WordPress with Elementor, so customers can edit their own site. This means two matching libraries: the HTML kit that drives the preview, and an Elementor template for every section variant, with presets as Elementor global fonts and palettes as Elementor global colours (§5, phase 2b). Proposed: Elementor Pro on the Hello Elementor theme, hosted by Monkeys at Work. Under consideration: the first year of Elementor Pro included (§2). Which licence, and who owns it after handover, `TODO(angelique)`. | Confirmed (Elementor); hosting proposed | Phase 2b |
+| 3 | The old quote-first home page | Settled by the fresh start: there is no old page. A customer who needs something outside the kit is linked to the Monkeys at Work quote chat on monkeysat.work. | Proposed | Phase 6 |
+| 4 | Price, page limit, revisions, deposit, refund terms | Price $1,830 confirmed, with 25% off for the first 20 orders (item J). The rest as in §2; refund terms `TODO(angelique)`. | Partly confirmed | Phase 4 |
+| 5 | Is the customer's site bilingual at this price? | One language included; the second is a paid add-on that includes a paid multilingual plugin (proposed: WPML, which works with Elementor; its first year included, under consideration). Add-on price `TODO(angelique)`. The intake asks for the site language; the MVP offers English and French, and other languages are `TODO(angelique)`. | Confirmed | Phase 2 |
+| 6 | Monthly hosting and care plan | Offered from launch: hosting, WordPress, Elementor and plugin updates, backups and security. Customers edit their own content, so the plan is not where edits go. Price and whether it is required `TODO(angelique)`. | Proposed | Phase 4 |
+| 7 | Stripe account | Needed for phase 8 only, after the MVP | Not blocking | Phase 8 |
 | 8 | Code owner | Angelique, as `MAWAdmin` (`.github/CODEOWNERS`). Claude sessions also open pull requests as `MAWAdmin`, and GitHub does not let an author approve their own pull request, so `main` requires no approval: Angelique reviews each pull request and merges it herself as admin. | Confirmed | — |
-| 9 | Launch blockers | Production SiteGround access (SSH secrets and docroot), the GA4 ID, the FR review pass, the privacy officer's name, the terms of sale and the referral terms | Open | Phase 6 |
+| 9 | Launch blockers | Production SiteGround access (SSH secrets and docroot), the GA4 ID, the FR review pass, the privacy officer's name, the terms of sale and the referral terms | Open | Phase 7 |
 
 ### 3.2 Other items
 
 | # | Item | Answer or proposal | Status | Blocks |
 |---|---|---|---|---|
 | A | **`main` as the default branch** | `main` was created on 24 Nov 2026 and is the repository's default branch (checked 10 Dec 2026). No required approval on `main` (decision 8). | Done | — |
-| B | **Supabase project** | A new project for createawebsite, owned by Monkeys at Work, with migrations and functions in this repo under `supabase/`. The MAW app's project belongs to the MAW app repo. | Proposed | Phase 3 |
-| C | **Transactional email** | One provider (Postmark or Resend), sending from a createawebsite.ca address with SPF and DKIM. Also used for admin and referrer sign-in links, which also verify a new referrer's email. | Open | Phase 3 |
-| D | **Tax and invoicing** | Tax follows the purchaser's location, under Monkeys at Work's registration numbers; "Build this" asks for the purchaser's country and province or state. In the MVP the deposit and balance are invoiced with Monkeys at Work's usual invoicing tool (which one: `TODO(angelique)`); phase 7 moves the deposit to Stripe, which can calculate tax by location. Prices are in CAD for every customer (proposed). | Confirmed, tool open | Phase 3 |
-| E | **ClickUp** | Which list build orders go in, and who is assigned. A token stored as a function secret. | Open | Phase 4 |
-| F | **Retention** | How long orders, content and files are kept after delivery, how long an unpaid order is kept (proposed: cancelled and deleted after 14 days), and how long referrer records are kept. Law 25. | Open | Phase 3 |
-| G | **Admin sign-in** | Who may sign in to the admin panel (an allowlist of Monkeys at Work addresses). Referrers sign in too (§9.2), so admin access comes from the allowlist alone, never from being signed in. | Open | Phase 3 |
-| H | **Staging WordPress for phase 1b** | A staging WordPress site with Elementor Pro, and a way for Claude Code to reach it (an application password stored as a secret, and the host allowed in this environment's network settings). Without it, the team builds the Elementor templates by hand from the HTML kit. | Open | Phase 1b |
+| B | **Supabase project** | A new project for createawebsite, owned by Monkeys at Work, with migrations and functions in this repo under `supabase/`. The MAW app's project belongs to the MAW app repo. | Proposed | Phase 4 |
+| C | **Transactional email** | One provider (Postmark or Resend), sending from a createawebsite.ca address with SPF and DKIM. Also used for admin and referrer sign-in links, which also verify a new referrer's email. | Open | Phase 4 |
+| D | **Tax and invoicing** | Tax follows the purchaser's location, under Monkeys at Work's registration numbers; "Build this" asks for the purchaser's country and province or state. In the MVP the deposit and balance are invoiced with Monkeys at Work's usual invoicing tool (which one: `TODO(angelique)`); phase 8 moves the deposit to Stripe, which can calculate tax by location. Prices are in CAD for every customer (proposed). | Confirmed, tool open | Phase 4 |
+| E | **ClickUp** | Which list build orders go in, and who is assigned. A token stored as a function secret. | Open | Phase 5 |
+| F | **Retention** | How long orders, content and files are kept after delivery, how long an unpaid order is kept (proposed: cancelled and deleted after 14 days), and how long referrer records are kept. Law 25. | Open | Phase 4 |
+| G | **Admin sign-in** | Who may sign in to the admin panel (an allowlist of Monkeys at Work addresses). Referrers sign in too (§9.2), so admin access comes from the allowlist alone, never from being signed in. | Open | Phase 4 |
+| H | **Staging WordPress for phase 2b** | A staging WordPress site with Elementor Pro, and a way for Claude Code to reach it (an application password stored as a secret, and the host allowed in this environment's network settings). Without it, the team builds the Elementor templates by hand from the HTML kit. | Open | Phase 2b |
 | I | **Finding the first customers** | Marketed to every industry, not one trade. A launch ad test: $500 in total, in Canada and the USA, in English and French, running until the budget is spent. Angelique runs this plan herself, alongside the build (§13). | Confirmed | — (outside the build) |
-| J | **Launch price** | The first 20 orders get 25% off: $1,372.50 before tax in place of $1,830. The three test customers are among the 20. The rate and the number of orders live in `offer.ts`. Proposed: an order takes a place when it is submitted and keeps the price its summary showed; a cancelled order gives its place back. `submit-order` decides whether a place remains (§6, edge cases). | Confirmed; place counting proposed | Phase 2 (price shown); phase 3 proceeds on the proposal |
-| K | **Referrals** | Anyone can sign up as a referrer and must verify their email. Each referrer gets a code and a link, and the code is saved on an order whose customer arrived through the link. 20% of the sale price, stacking with the launch price, owed once the referred site is delivered and paid in full, sent by hand until phase 7. Referrers sign in by email link and see only their own referrals (row-level security). Customers still get no accounts. Built in phase 3 (§9.2). How the 20% is counted: `TODO(angelique)` (§9.2). | Confirmed | Phase 3 |
+| J | **Launch price** | The first 20 orders get 25% off: $1,372.50 before tax in place of $1,830. The three test customers are among the 20. The rate and the number of orders live in `offer.ts`. Proposed: an order takes a place when it is submitted and keeps the price its summary showed; a cancelled order gives its place back. `submit-order` decides whether a place remains (§6, edge cases). | Confirmed; place counting proposed | Phase 3 (price shown); phase 4 proceeds on the proposal |
+| K | **Referrals** | Anyone can sign up as a referrer and must verify their email. Each referrer gets a code and a link, and the code is saved on an order whose customer arrived through the link. 20% of the sale price, stacking with the launch price, owed once the referred site is delivered and paid in full, sent by hand until phase 8. Referrers sign in by email link and see only their own referrals (row-level security). Customers still get no accounts. Built in phase 4 (§9.2). How the 20% is counted: `TODO(angelique)` (§9.2). | Confirmed | Phase 4 |
 
 ## 4. Repository layout
 
@@ -138,24 +138,24 @@ CLAUDE.md
 README.md
 .github/
   CODEOWNERS                        ← decision 8
-  workflows/ci.yml                  ← phase 1: install, type check, tests, build, copy check, Lighthouse
-  workflows/deploy.yml              ← phase 1: static site to SiteGround on push to main
-  workflows/staging.yml             ← phase 1: noindex build to caw.mawlabs.ca on demand
-  workflows/supabase.yml            ← phase 3: migrations and functions on push to main
+  workflows/ci.yml                  ← phase 2: install, type check, tests, build, copy check, Lighthouse
+  workflows/deploy.yml              ← phase 2: static site to SiteGround on push to main
+  workflows/staging.yml             ← phase 2: noindex build to caw.mawlabs.ca on demand
+  workflows/supabase.yml            ← phase 4: migrations and functions on push to main
 docs/
   configurator-brief.md             ← this file
   DECISIONS.md
   screens/                          ← 390 px and 1280 px screenshots per pull request
 packages/
-  site-kit/                         ← phase 1, §5: the HTML kit behind the preview
-    elementor/                      ← phase 1b: the matching Elementor templates and global settings, exported
+  site-kit/                         ← phase 2, §5: the HTML kit behind the preview
+    elementor/                      ← phase 2b: the matching Elementor templates and global settings, exported
 sites/
   createawebsite-ca/                ← the public site, the intake and preview, the order page, the admin panel,
                                       the referrer sign-up and referrer pages
     src/data/offer.ts               ← §2
     src/i18n/{en,fr}.json           ← every string
     src/brand/                      ← "Menu du jour" tokens, fonts, wordmark (restored, §1)
-supabase/                           ← phase 3
+supabase/                           ← phase 4
   migrations/
   functions/<name>/index.ts         ← §7
   functions/_shared/
@@ -166,7 +166,7 @@ vanilla TS islands. Supabase (Postgres, Auth, Storage, Edge Functions) for every
 on SiteGround; it talks to Supabase from the browser through edge functions only. Customer sites are WordPress with
 Elementor (decision 2), built by the team and hosted by Monkeys at Work.
 
-The edge functions never trust a price from the browser. They read the offer data themselves. Phase 3 picks how the
+The edge functions never trust a price from the browser. They read the offer data themselves. Phase 4 picks how the
 functions and the site share `offer.ts` (a JSON file both import, or a build step that copies it), and a test asserts
 the copies match.
 
@@ -211,7 +211,7 @@ every section variant has a matching Elementor template with the same id, every 
 and every palette to Elementor global colours. The twins are exported into `packages/site-kit/elementor/` so they are
 versioned with the kit. From launch, a variant is not offered in the live preview until its twin exists and matches it in screenshots at
 390 px and 1280 px, so a customer is never shown something the team cannot build. Staging shows every variant, twin or
-not, so the visual system can be judged before phase 1b.
+not, so the visual system can be judged before phase 2b.
 
 **The spec.** What the customer chooses is one object, validated in the browser and again on the server, and stored on
 the order unchanged:
@@ -233,7 +233,7 @@ type SiteSpec = {
 
 **What "hidden" means.** There is no gallery page and no index of variants. A visitor only ever sees the sections in
 their own preview, plus the finished examples on the public site. Anything shown in a browser can be copied, so the kit
-is kept unbrowsable, not secret. The staging-only kit page from phase 1 exists only in `noindex` staging builds, and a
+is kept unbrowsable, not secret. The staging-only kit page from phase 2 exists only in `noindex` staging builds, and a
 test asserts it is absent from the production output.
 
 ## 6. Customer flow
@@ -258,7 +258,7 @@ The customer goes from first question to submitted order in one sitting, with no
    fixed on it, and they get an email saying the deposit invoice is on its way.
 5. **Deposit.** The team checks the order first, and cancels it with a short email if it is for a business Monkeys at
    Work will not build for (decision 1). Otherwise Monkeys at Work sends the deposit invoice. When it is paid, the team marks it received in the admin
-   panel, and the customer gets an email with a private link to continue. (Phase 7 replaces this step with Stripe
+   panel, and the customer gets an email with a private link to continue. (Phase 8 replaces this step with Stripe
    Checkout.)
 6. **Content.** From that link: "Do you already have your content?" If yes, they upload text, logo and photos per
    section. If no, AI asks short questions per section and drafts the copy, which they approve or edit (§8).
@@ -272,7 +272,7 @@ The private link is sent only after the deposit is paid, so AI drafting and uplo
 **Preview build.** Section variants are pre-rendered to HTML at build time and assembled in the browser by a vanilla TS
 island. Proposed: the preview renders in a same-origin frame, so the kit's styles never mix with createawebsite.ca's
 and the phone view uses the kit's real breakpoints. Variant fragments are fetched on demand rather than all inlined, to
-keep first load within a 300 KB budget. Phase 2 may choose otherwise and logs why.
+keep first load within a 300 KB budget. Phase 3 may choose otherwise and logs why.
 
 **Order states**
 
@@ -298,7 +298,7 @@ link; content received; delivered; reminders while content is unfinished.
   `TODO(angelique)`.
 - Customer wants something outside the kit: a link to the quote chat on monkeysat.work.
 - The last launch place goes while a customer is on the summary: `submit-order` does not save the order at the launch
-  price; the customer sees the full price and confirms again. Phase 3 decides how the site stops showing the launch
+  price; the customer sees the full price and confirms again. Phase 4 decides how the site stops showing the launch
   price once the 20 places are taken, and logs why.
 - A referral code that is unknown, or whose referrer has not verified their email: the order goes ahead without it
   (§9.2).
@@ -385,14 +385,14 @@ A small, private part of the site for the Monkeys at Work team. It replaces the 
   - marks the balance received, which makes the order `paid_in_full`
   - resends the customer's link, and regenerates the build brief
   - a referrals view: who referred which order, the amount owed, and a mark-as-paid action. The money itself is sent by
-    hand until online payment exists (phase 7).
+    hand until online payment exists (phase 8).
 - **What it does not do:** edit prices, the launch discount or the referral rate (they live in `offer.ts`), edit the
   kit, or create customer accounts.
 - Every admin action writes an `order_events` row naming the admin user.
 
 ### 9.2 Referrals
 
-Built in phase 3, with orders and the admin panel. Customers still get no accounts or logins; a referrer signs in only
+Built in phase 4, with orders and the admin panel. Customers still get no accounts or logins; a referrer signs in only
 to see their own referrals.
 
 - **Sign-up.** Anyone can register on a public sign-up page, in EN and FR, with a name and an email address, agreeing
@@ -415,7 +415,7 @@ to see their own referrals.
   progress, owed, paid, cancelled) and amount. It never shows a customer's name, business or contact details.
   Row-level security enforces this (§7): referrers have policies on their own rows of `referrers` and `referrals` and
   nothing else.
-- **Payouts.** The team sends the money by hand until online payment exists (phase 7) and marks the referral paid in
+- **Payouts.** The team sends the money by hand until online payment exists (phase 8) and marks the referral paid in
   the admin panel (§9.1). The site collects no bank details; the team arranges payment with each referrer directly.
 - **Emails.** The verification and sign-in emails go out in the language of the page they were requested from; their
   wording comes with the other emails (§6).
@@ -451,7 +451,7 @@ content. Which WordPress role it has, and what short guide comes with it, are `T
 - Never invent prices, promises, testimonials, timelines or legal text. Leave `TODO(angelique)` and list it in
   `DECISIONS.md`.
 - Only `PUBLIC_*` identifiers in `.env`. The Supabase service key, the Claude API key, the email provider key, the
-  ClickUp token, SiteGround SSH keys, the staging WordPress application password and (from phase 7) Stripe keys live only in Supabase function secrets or GitHub
+  ClickUp token, SiteGround SSH keys, the staging WordPress application password and (from phase 8) Stripe keys live only in Supabase function secrets or GitHub
   Actions secrets. Never in the repo, in browser code or in logs.
 - Every Supabase table has row-level security on. The customer's order link works only through an edge function and
   the token in §7.
@@ -467,30 +467,30 @@ content. Which WordPress role it has, and what short guide comes with it, are `T
   Anthropic), referrer sign-ups and retention (item F), under Law 25. The legal wording comes from Angelique.
 - Prices and terms are read from `offer.ts` only, including the launch discount rate, the number of discounted orders
   and the referral rate.
-- **Phase 7 (Stripe):** Checkout is a redirect to a URL our function returns; no Stripe.js on our pages. Test mode until
+- **Phase 8 (Stripe):** Checkout is a redirect to a URL our function returns; no Stripe.js on our pages. Test mode until
   Angelique switches it. Verify the webhook signature, and make the handler safe to receive the same event twice.
 
 **Do not build:** customer accounts on createawebsite.ca (a referrer's sign-in is not one); industry-specific kits; a
 gallery or index of the kit; automated building or deployment of customer sites; anything in the MAW app repo.
 
 **Review.** One pull request per phase, with 390 px and 1280 px screenshots in `docs/screens/`. Each gets an AI review
-comment, and Angelique reviews and merges it as code owner (decision 8). Phases 3 and 4 handle personal data, admin
-access and (phase 3) referrer access, so their review covers the security rules above line by line.
+comment, and Angelique reviews and merges it as code owner (decision 8). Phases 4 and 5 handle personal data, admin
+access and (phase 4) referrer access, so their review covers the security rules above line by line.
 
-## 12. Public site (phase 5)
+## 12. Public site (phase 6)
 
 - The home page sells the offer: what you get, the price (and the launch price while any of the first 20 places
   remain, item J), the 10-day delivery, the template disclosure, finished examples, an FAQ and a terms link. EN and
   FR.
 - A link for work outside the kit goes to the quote chat on monkeysat.work.
 - A link to the referrer sign-up page (§9.2).
-- Examples are real sites from the phase 6 test builds. None are invented, and the section is not shown until there are
+- Examples are real sites from the phase 7 test builds. None are invented, and the section is not shown until there are
   some.
 - Analytics (GA4) loads only after consent, and so does any ad tag, if the launch ads need one (§13).
 
 ## 13. Phases
 
-**Visual system first.** The first milestone is a system that works visually: phases 1a, 1 and 2, the design round,
+**Visual system first.** The first milestone is a system that works visually: phases 1, 2 and 3, the design,
 the kit, intake, preview and swaps, running on staging with nothing stored and no backend. Everything after it is a
 module (orders, admin and referrals, content and AI, the Elementor library, the public site, payments), built one at a
 time once Angelique has seen the visual system. The modules' dates below are reset at that point.
@@ -499,29 +499,31 @@ Each phase is a separate Claude Code session and pull request. The dates are pro
 
 | Phase | Target | Claude Code builds | Done when |
 |---|---|---|---|
-| 0. Spec | 30 Nov 2026 | The fresh start; this brief; `DECISIONS.md`; `CLAUDE.md` and `README.md` | The open decisions are answered in the brief; nothing from the old project contradicts it |
-| 1a. Design round | 3 Dec 2026 | Run by Angelique in a design tool (Claude Design), outside the repo: first the configurator tool itself, then style directions for customer sites (details below) | Angelique has approved the tool's design and picked a direction and its palettes, and `DECISIONS.md` records both with links to the design files |
-| 1. Foundation and section kit | 14 Dec 2026 | The workspace, CI (type check, tests, copy check, Lighthouse), deploy and staging workflows, the restored brand; `packages/site-kit` with 9 sections and their variants, field schemas, 3 presets, the palettes and their contrast check, generic placeholder content and recipes; a staging-only kit page | Every variant renders at 390 px and 1280 px with every preset and palette; swapping variants needs no content change; CI is green; screenshots in `docs/screens/` |
-| 1b. Elementor library (module) | After phase 2 | An Elementor template for every section variant, Elementor global fonts and colours for every preset and palette, exported into `packages/site-kit/elementor/`; on the staging WordPress from item H, or by the team if Claude Code cannot reach it | Every variant's twin matches the HTML kit in screenshots at 390 px and 1280 px; any variant without a matching twin is hidden from the preview |
-| 2. Intake, preview, swaps | 4 Jan 2027 | Intake form, preview assembly island, variant, palette and preset swaps, the summary screen | A full run from first question to summary works on a phone with keyboard only; an end-to-end test covers it; the Lighthouse budget passes |
-| 3. Orders, admin panel and referrals | 15 Jan 2027 (`TODO(angelique)`: does this target hold now that referrals are in phase 3?) | Supabase schema with row-level security, `submit-order` with the launch price, emails, the admin panel with sign-in, the deposit-received and balance-received actions and the private order link; referrals (§9.2): the public sign-up with email verification, codes and links saved on orders, the referrer sign-in and page, and the admin referrals view with mark-as-paid | A submitted order appears in the admin panel; marking the deposit sends one working link; nobody outside the allowlist can read an order; the 21st order gets the full price; an order that arrives through a verified referrer's link carries the code, shows on that referrer's page and no one else's, and is owed only at `paid_in_full`; a signed-in referrer can read no customer's data and nothing in the admin panel |
-| 4. Content and handoff | 22 Jan 2027 | Upload path, AI question-and-draft path, order status page, the build brief, the ClickUp task, reminders | Both content paths end in a complete brief; the brief alone is enough for a builder to start; uploads are private to the order |
-| 5. Public site | 29 Jan 2027 | Home page around the offer and the launch price, finished examples, template disclosure, FAQ, terms link, a link to the referrer sign-up, EN and FR | Zero un-reviewed French and zero `TODO(angelique)` in shipped copy; every CI budget passes |
-| 6. Test builds and MVP launch | 5 Feb 2027 | Fixes from three real test orders, whose customers pay the launch price and take three of the 20 places (item J); the launch checklist | Three sites built in Elementor from briefs and handed over, with hours recorded and each customer able to edit their site; Angelique's review approved; the launch blockers (decision 9) closed |
-| 7. Online deposit (after the MVP) | To be set | Stripe Checkout for the deposit with Monkeys at Work's tax numbers, the webhook, and the switch from manual deposit marking | A Stripe test payment moves one order to `deposit_paid` with the exact selections; a failed or repeated webhook changes nothing |
+| 0. Spec (done, merged 10 Dec 2026) | — | The fresh start; this brief; `DECISIONS.md`; `CLAUDE.md` and `README.md` | The open decisions are answered in the brief; nothing from the old project contradicts it |
+| 1. Design | 14 Dec 2026 | Run by Angelique in a design tool (Claude Design), outside the repo: first the configurator tool itself, then style directions for customer sites (details below) | Angelique has approved the tool's design and picked a direction and its palettes, and `DECISIONS.md` records both with links to the design files |
+| 2. Foundation and section kit | 4 Jan 2027 | The workspace, CI (type check, tests, copy check, Lighthouse), deploy and staging workflows, the restored brand; `packages/site-kit` with 9 sections and their variants, field schemas, 3 presets, the palettes and their contrast check, generic placeholder content and recipes; a staging-only kit page | Every variant renders at 390 px and 1280 px with every preset and palette; swapping variants needs no content change; CI is green; screenshots in `docs/screens/` |
+| 2b. Elementor library (module) | After phase 3 | An Elementor template for every section variant, Elementor global fonts and colours for every preset and palette, exported into `packages/site-kit/elementor/`; on the staging WordPress from item H, or by the team if Claude Code cannot reach it | Every variant's twin matches the HTML kit in screenshots at 390 px and 1280 px; any variant without a matching twin is hidden from the preview |
+| 3. Intake, preview, swaps | 15 Jan 2027 | Intake form, preview assembly island, variant, palette and preset swaps, the summary screen | A full run from first question to summary works on a phone with keyboard only; an end-to-end test covers it; the Lighthouse budget passes |
+| 4. Orders, admin panel and referrals | 22 Jan 2027 (`TODO(angelique)`: does phase 4 keep its 22 Jan target now that referrals are in it?) | Supabase schema with row-level security, `submit-order` with the launch price, emails, the admin panel with sign-in, the deposit-received and balance-received actions and the private order link; referrals (§9.2): the public sign-up with email verification, codes and links saved on orders, the referrer sign-in and page, and the admin referrals view with mark-as-paid | A submitted order appears in the admin panel; marking the deposit sends one working link; nobody outside the allowlist can read an order; the 21st order gets the full price; an order that arrives through a verified referrer's link carries the code, shows on that referrer's page and no one else's, and is owed only at `paid_in_full`; a signed-in referrer can read no customer's data and nothing in the admin panel |
+| 5. Content and handoff | 29 Jan 2027 | Upload path, AI question-and-draft path, order status page, the build brief, the ClickUp task, reminders | Both content paths end in a complete brief; the brief alone is enough for a builder to start; uploads are private to the order |
+| 6. Public site | 5 Feb 2027 | Home page around the offer and the launch price, finished examples, template disclosure, FAQ, terms link, a link to the referrer sign-up, EN and FR | Zero un-reviewed French and zero `TODO(angelique)` in shipped copy; every CI budget passes |
+| 7. Test builds and MVP launch | 12 Feb 2027 | Fixes from three real test orders, whose customers pay the launch price and take three of the 20 places (item J); the launch checklist | Three sites built in Elementor from briefs and handed over, with hours recorded and each customer able to edit their site; Angelique's review approved; the launch blockers (decision 9) closed |
+| 8. Online deposit (after the MVP) | To be set | Stripe Checkout for the deposit with Monkeys at Work's tax numbers, the webhook, and the switch from manual deposit marking | A Stripe test payment moves one order to `deposit_paid` with the exact selections; a failed or repeated webhook changes nothing |
 
-**Order matters.** Do not start phase 1 until Angelique has picked a direction in phase 1a. Phase 1 is now the longest: it builds the foundation as well as the kit, and the kit sets the
-quality of everything a customer sees. Do not start phase 2 until Angelique has approved the kit on staging. Phase 1b
-follows the visual system and must finish before phase 6's test builds. Phases 3 and 4 can overlap. Phase 5 depends on real example sites, so the three test builds can start as soon as phase 4 works.
+**Order matters.** Do not start phase 2 until Angelique has picked a direction in phase 1. Phase 2 is now the
+longest: it builds the foundation as well as the kit, and the kit sets the quality of everything a customer sees. Do
+not start phase 3 until Angelique has approved the kit on staging. Phase 2b follows the visual system and must finish
+before phase 7's test builds. Phases 4 and 5 can overlap. Phase 6 depends on real example sites, so the three test
+builds can start as soon as phase 5 works.
 
-### Phase 1a: the design round
+### Phase 1: design
 
-Settle how customer sites and the configurator look before phase 1 builds dozens of variants and phase 1b rebuilds them
+Settle how customer sites and the configurator look before phase 2 builds dozens of variants and phase 2b rebuilds them
 in Elementor. Angelique runs this round in a design tool (Claude Design since 24 Nov 2026; a Figma attempt produced a
 website template instead of the tool), outside the repo. The configurator tool (item 6) comes first, on its own; the
 customer-site directions (items 1–5) are a separate pass, so neither crowds out the other. Palette roles are Figma colour variables (one mode
 per palette) and each direction's type is a set of text styles, mirroring the kit's tokens and Elementor's global
-colours and fonts. Phase 1 builds the kit from the chosen frames.
+colours and fonts. Phase 2 builds the kit from the chosen frames.
 
 1. **Three style directions for customer sites (A, B, C).** Each is one full home page: header and navigation, hero,
    services, about, proof, gallery, call to action, contact and footer, one layout each. Each direction pairs fonts,
@@ -537,7 +539,7 @@ colours and fonts. Phase 1 builds the kit from the chosen frames.
    animations, no overlapping or free-positioned layers that Elementor's controls cannot reproduce. Note anything
    doubtful in the file.
 6. **Configurator flow wireframes** in the Monkeys at Work "Menu du jour" brand, using its tokens and fonts restored
-   from commit `3dcc7f6` (§1; the values are in the phase 1a prompt): intake (business type, name, contact details, pages, palette browsed coolors-style with
+   from commit `3dcc7f6` (§1; the values are in the phase 1 prompt): intake (business type, name, contact details, pages, palette browsed coolors-style with
    a next control, style preset, logo, language), the preview with its phone and desktop toggle, stepping through a
    section's layouts, switching palette or style, and the "Build this" summary (price and deposit from §2, before tax,
    with the template disclosure). A clickable prototype between screens is enough.
@@ -556,25 +558,25 @@ Angelique runs this plan herself, alongside the build; no phase builds it. Decid
   customers included (item J).
 - **Referrals:** anyone can sign up to refer customers and earn 20% of the sale (§9.2).
 
-The build's share is the launch price (phases 2, 3 and 5) and referrals (phase 3). If the ads need a tag on the site,
+The build's share is the launch price (phases 3, 4 and 6) and referrals (phase 4). If the ads need a tag on the site,
 it loads only after analytics consent, like GA4 (§11).
 
 ## 14. Inputs needed from Angelique (blocking marked ●)
 
 | # | Input | Used in | Needed by |
 |---|---|---|---|
-| | Approve the kit on staging | §13 | Phase 2 |
-| ● | A staging WordPress with Elementor Pro and access for Claude Code (item H); the Elementor Pro licence, who owns it after handover, and whether the first year of Elementor Pro and WPML is included (decision 2, §2) | §5 | Phase 1b |
-| ● | Whether phase 3 keeps its 15 Jan 2027 target now that referrals are in it | §13 | Phase 3 |
-| ● | Deposit, page limit, revisions, refund terms; second-language add-on price and plugin; care plan price and terms (decisions 4–6); how the referral's 20% is counted, and whether a referrer can earn on their own order (§9.2) | `offer.ts`, §9.2 | Phase 3 |
-| | Customer site languages beyond English and French (decision 5) | §3 | Phase 3 |
-| ● | Supabase project (item B); email provider account and DNS access (item C); the admin allowlist (item G); the retention periods, referrer records included (item F) | §7, §9 | Phase 3 |
-| | Which invoicing tool sends the deposit and balance invoices (item D) | §6 | Phase 3 |
-| ● | ClickUp list and assignee (item E); the team email address for briefs | §10 | Phase 4 |
-| | Email wording (referrer verification and sign-in emails included), reminder intervals, statutory holidays; the customer's WordPress role and handover guide | §6, §9.2, §10 | Phase 4 |
-| ● | Privacy and consent wording, covering referrer sign-ups; terms of sale, including what counts as illegal (decision 1); the referral terms shown at sign-up | §9.2, §11 | Phase 5 |
-| ● | Production SiteGround access, GA4 ID, FR review pass, privacy officer's name (decision 9) | §12 | Phase 6 |
-| | Stripe account (decision 7) | §11 | Phase 7 |
+| | Approve the kit on staging | §13 | Phase 3 |
+| ● | A staging WordPress with Elementor Pro and access for Claude Code (item H); the Elementor Pro licence, who owns it after handover, and whether the first year of Elementor Pro and WPML is included (decision 2, §2) | §5 | Phase 2b |
+| ● | Whether phase 4 keeps its 22 Jan 2027 target now that referrals are in it | §13 | Phase 4 |
+| ● | Deposit, page limit, revisions, refund terms; second-language add-on price and plugin; care plan price and terms (decisions 4–6); how the referral's 20% is counted, and whether a referrer can earn on their own order (§9.2) | `offer.ts`, §9.2 | Phase 4 |
+| | Customer site languages beyond English and French (decision 5) | §3 | Phase 4 |
+| ● | Supabase project (item B); email provider account and DNS access (item C); the admin allowlist (item G); the retention periods, referrer records included (item F) | §7, §9 | Phase 4 |
+| | Which invoicing tool sends the deposit and balance invoices (item D) | §6 | Phase 4 |
+| ● | ClickUp list and assignee (item E); the team email address for briefs | §10 | Phase 5 |
+| | Email wording (referrer verification and sign-in emails included), reminder intervals, statutory holidays; the customer's WordPress role and handover guide | §6, §9.2, §10 | Phase 5 |
+| ● | Privacy and consent wording, covering referrer sign-ups; terms of sale, including what counts as illegal (decision 1); the referral terms shown at sign-up | §9.2, §11 | Phase 6 |
+| ● | Production SiteGround access, GA4 ID, FR review pass, privacy officer's name (decision 9) | §12 | Phase 7 |
+| | Stripe account (decision 7) | §11 | Phase 8 |
 
 ## 15. Definition of done (MVP launch)
 

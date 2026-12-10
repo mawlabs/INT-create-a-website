@@ -8,6 +8,35 @@ and this log in step.
 The previous project's log (the quote-first lander, 7–17 Sept 2026) is in git history at commit `3dcc7f6`, in
 `docs/DECISIONS.md`.
 
+## 2026-12-10 — design is phase 1; every later phase moves down one
+
+Angelique decided that design comes first as its own phase, because the section kit is built from the chosen design.
+The old phase 1a (design round) becomes phase 1, and every later phase moves down one number and one date slot. The
+MVP launch moves from the week of 8 Feb to the week of 15 Feb 2027.
+
+**Old to new.** Entries below this one use the old numbers; read them through this table.
+
+| Old | New | Target |
+|---|---|---|
+| 0. Spec | 0. Spec (done, merged 10 Dec 2026) | — |
+| 1a. Design round | 1. Design | 14 Dec 2026 |
+| 1. Foundation and section kit | 2. Foundation and section kit | 4 Jan 2027 |
+| 1b. Elementor library | 2b. Elementor library | After phase 3 |
+| 2. Intake, preview, swaps | 3. Intake, preview, swaps | 15 Jan 2027 |
+| 3. Orders, admin panel and referrals | 4. Orders, admin panel and referrals | 22 Jan 2027 |
+| 4. Content and handoff | 5. Content and handoff | 29 Jan 2027 |
+| 5. Public site | 6. Public site | 5 Feb 2027 |
+| 6. Test builds and MVP launch | 7. Test builds and MVP launch | 12 Feb 2027 |
+| 7. Online deposit (after the MVP) | 8. Online deposit (after the MVP) | To be set |
+
+**What changed.** The brief, `CLAUDE.md` and `README.md` use the new numbers everywhere a phase is named: the phase
+table, the design section (now "Phase 1: design"), "Order matters", every "Blocks" and "Needed by" column, the
+first-customers plan, the repository layout, the rules, and the inputs table. The MVP launch target in §0 is the week of
+15 Feb 2027. Nothing else in the spec changed.
+
+**The open question moves with its phase.** "Does phase 3 keep its 15 Jan 2027 target now that referrals are in it?"
+is now "Does phase 4 keep its 22 Jan 2027 target now that referrals are in it?" (`TODO(angelique)`, §13 and §14).
+
 ## 2026-12-09 — finding the first customers, a launch price, and referrals
 
 Angelique decided (recorded 10 Dec 2026):
