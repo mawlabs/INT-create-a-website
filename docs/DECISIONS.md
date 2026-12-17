@@ -8,6 +8,43 @@ and this log in step.
 The previous project's log (the quote-first lander, 7–17 Sept 2026) is in git history at commit `3dcc7f6`, in
 `docs/DECISIONS.md`.
 
+## 2026-12-17 — configurator step 1 designed; the tool has its own brand, not "Menu du jour"
+
+Angelique designed step 1 of the configurator (Start plus nine questions, at 390 px and 1280 px) in Claude Design. It is
+in `docs/design/configurator-step-1/`, with screenshots in `docs/screens/configurator-step-1/`. Steps 2 and 3 (preview
+workspace; order screens with price and full deliverables) are still to come, so phase 1 is not done: she has not picked
+a customer-site direction, and this log records no choice for it yet.
+
+**What she decided (24 Nov to 17 Dec 2026).**
+
+- **The configurator is its own brand.** It does not use the Monkeys at Work "Menu du jour" sub-brand and has nothing to
+  do with Monkeys at Work, but a mascot works. This replaces item 6 of the phase 1 text in the brief (§13) and the
+  "createawebsite.ca's own brand" bullet in §1 for the configurator screens.
+- **Colours.** No blue, and no orange (too close to Monkeys at Work). Emerald is the accent (`#0B9E71`).
+- **Mascot.** A fluffy character, not a chat bubble, now green; 3D shading on the mascot only. No raised-thumb hands.
+- **Logo.** A sprout drawn with circuit lines, with the wordmark "Create a Website" in a better font (Sora Bold).
+- **Offer as shown on the screens.** A five-page website (Home, Services, one reusable Service page, About, Contact),
+  Services as the main landing page; several services count as one template with different content; English, French
+  or both; design ready in about 5 minutes; "10 days" to build and deliver; an auto-generated logo; social media
+  links; the price shown at the end with the full deliverables.
+- **Fonts.** The style step offers a range of Google Fonts (12 for headings, 8 for body text) on top of the three
+  styles, so it is not always only three options.
+- **Look and feel.** Clean and trustworthy like an AI chatbot screen, very visual, little to read, click-click-click,
+  for small-budget business owners.
+
+**What the screens assume that she has not confirmed** (`TODO(angelique)`):
+
+- The services cap of 6 and that all services share one service-page template.
+- Social links are optional.
+- The Start screen says "10 days" and "about 5 minutes"; the brief says 10 business days from the day content is
+  complete. Which wording goes on the site?
+- Q6 shows 8 sample palettes that have not been checked against the AA rule for text-on-colour pairings.
+- The mascot, logo mark and wordmark are first drafts and may change.
+
+**What it affects.** Phase 2 builds the kit from the chosen customer-site frames, not from these screens; these screens
+set the intake flow, the preview chrome and the configurator's own look for phase 3. The "Menu du jour" restore in §1
+now applies to the MAW public pages only if she says so.
+
 ## 2026-12-10 — design is phase 1; every later phase moves down one
 
 Angelique decided that design comes first as its own phase, because the section kit is built from the chosen design.
